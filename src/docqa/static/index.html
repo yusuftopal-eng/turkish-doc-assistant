@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belge Asistanı</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%232563eb%22/%3E%3Cpath d=%22M10 8h9l4 4v12H10z%22 fill=%22white%22/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --ink: #14161a; --muted: #636a75; --line: #e3e6eb;
+    --accent: #2453d4; --on-accent: #fff; --accent-soft: #e9efff; --warn: #9a5b00; --ok: #137a3f; --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1115; --panel: #171a20; --ink: #e8eaee; --muted: #9aa2ad; --line: #2a2f38;
+            --accent: #7a9cff; --on-accent: #0f1115; --accent-soft: #1d2640; --warn: #e0a54a; --ok: #4cc27c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+  .badge { font-size: 12px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.ok { color: var(--ok); border-color: currentColor; }
+  .badge.warn { color: var(--warn); border-color: currentColor; }
+  main { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: calc(100vh - 57px); }
+  aside { border-right: 1px solid var(--line); padding: 18px; overflow: auto; background: var(--panel); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  .drop { display: block; border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 18px; text-align: center; color: var(--muted); cursor: pointer; transition: .15s; }
+  .drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .drop small { display: block; margin-top: 4px; font-size: 12px; }
+  ul.docs { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; }
+  ul.docs li { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; }
+  ul.docs .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  ul.docs .meta { font-size: 12px; color: var(--muted); }
+  .ext { font: 600 10px/1 ui-monospace, monospace; padding: 4px 5px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; }
+  button.icon { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; padding: 2px 4px; border-radius: 6px; }
+  button.icon:hover { color: #d23; background: var(--bg); }
+  .chat { display: flex; flex-direction: column; min-width: 0; }
+  .thread { flex: 1; overflow: auto; padding: 24px clamp(16px, 5vw, 64px); display: flex; flex-direction: column; gap: 18px; }
+  .empty { margin: auto; text-align: center; color: var(--muted); max-width: 420px; }
+  .empty .ex { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+  .empty .ex button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 12px; border-radius: 99px; cursor: pointer; font: inherit; font-size: 13px; }
+  .empty .ex button:hover { border-color: var(--accent); color: var(--accent); }
+  .q { align-self: flex-end; background: var(--accent); color: var(--on-accent); padding: 10px 14px; border-radius: 14px 14px 4px 14px; max-width: 75%; }
+  .a { background: var(--panel); border: 1px solid var(--line); padding: 14px 16px; border-radius: 14px 14px 14px 4px; max-width: 85%; white-space: pre-wrap; }
+  .a .foot { margin-top: 10px; font-size: 12px; color: var(--muted); white-space: normal; }
+  sup.cite { cursor: pointer; color: var(--accent); font-weight: 600; padding: 0 1px; }
+  .sources { display: grid; gap: 8px; margin-top: 12px; white-space: normal; }
+  .src { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 8px 10px; font-size: 13px; background: var(--bg); }
+  .src.flash { animation: flash 1.2s; }
+  @keyframes flash { from { background: var(--accent-soft); } }
+  .src b { font-weight: 600; } .src .where { color: var(--muted); }
+  .src p { margin: 4px 0 0; color: var(--muted); }
+  form { display: flex; gap: 10px; padding: 14px clamp(16px, 5vw, 64px) 20px; border-top: 1px solid var(--line); background: var(--panel); }
+  input[type=text] { flex: 1; min-width: 0; font: inherit; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  button.primary { font: inherit; font-weight: 600; padding: 0 18px; border-radius: 10px; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+  button.primary:disabled { opacity: .5; cursor: default; }
+  .typing { color: var(--muted); font-size: 13px; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 760px) {
+    main { grid-template-columns: 1fr; height: auto; }
+    aside { border-right: 0; border-bottom: 1px solid var(--line); }
+    .chat { height: 70vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Belge Asistanı</h1>
+  <span id="mode" class="badge">…</span>
+</header>
+<main>
+  <aside>
+    <h2>Belgeler</h2>
+    <label class="drop" id="drop">
+      PDF, DOCX, MD veya TXT sürükleyin<small>ya da seçmek için tıklayın</small>
+      <input id="file" type="file" accept=".pdf,.docx,.md,.txt" multiple hidden>
+    </label>
+    <ul class="docs" id="docs"></ul>
+  </aside>
+  <section class="chat">
+    <div class="thread" id="thread">
+      <div class="empty" id="empty">
+        <p>Belgelerinize soru sorun. Her cevap, dayandığı belge ve sayfayı gösterir.</p>
+        <div class="ex">
+          <button>Haftada kaç gün uzaktan çalışabilirim?</button>
+          <button>Parola en az kaç karakter olmalı?</button>
+          <button>Kutusu açılmış ürünü iade edebilir miyim?</button>
+        </div>
+      </div>
+    </div>
+    <form id="ask">
+      <input id="question" type="text" placeholder="Sorunuzu yazın…" autocomplete="off" maxlength="500">
+      <button class="primary" id="send">Sor</button>
+    </form>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+let counter = 0;
+
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, opts);
+  if (res.status === 204) return null;
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof body.detail === "string" ? body.detail : "İstek başarısız");
+  return body;
+}
+
+async function loadHealth() {
+  const h = await api("/health");
+  const m = $("mode");
+  if (h.answer_mode === "claude") { m.textContent = "Claude · " + (h.retrieval === "hybrid" ? "hibrit arama" : "sözcük arama"); m.className = "badge ok"; }
+  else { m.textContent = "Çevrimdışı mod (alıntı)"; m.className = "badge warn"; m.title = "ANTHROPIC_API_KEY tanımlanınca Claude ile cevap üretilir."; }
+}
+
+async function loadDocs() {
+  const docs = await api("/api/documents");
+  $("docs").innerHTML = docs.map((d) => {
+    const ext = d.name.split(".").pop();
+    const pages = d.pages ? `${d.pages} sayfa · ` : "";
+    return `<li><span class="ext">${esc(ext)}</span><div style="flex:1;min-width:0"><div class="name" title="${esc(d.name)}">${esc(d.name)}</div>
+      <div class="meta">${pages}${d.chunks} parça</div></div><button class="icon" title="Sil" data-del="${d.id}">✕</button></li>`;
+  }).join("") || `<li class="meta" style="border-style:dashed">Henüz belge yok</li>`;
+}
+
+async function upload(files) {
+  for (const f of files) {
+    const fd = new FormData(); fd.append("file", f);
+    try {
+      const r = await api("/api/documents", { method: "POST", body: fd });
+      toast(r.duplicate ? `${f.name} zaten yüklü` : `${f.name} eklendi (${r.document.chunks} parça)`);
+    } catch (e) { toast(`${f.name}: ${e.message}`); }
+  }
+  loadDocs(); loadHealth();
+}
+
+function renderAnswer(r, id) {
+  const cited = new Set(r.citations.map((c) => c.n));
+  let html = esc(r.answer).replace(/\[(\d+)\]/g, (m, n) => cited.has(+n) ? `<sup class="cite" data-target="${id}-${n}">[${n}]</sup>` : "");
+  if (r.citations.length) {
+    html += `<div class="sources">` + r.citations.map((c) => {
+      const where = [c.page ? `s. ${c.page}` : "", c.section || ""].filter(Boolean).join(" · ");
+      return `<div class="src" id="${id}-${c.n}"><b>[${c.n}] ${esc(c.document)}</b> <span class="where">${esc(where)}</span><p>${esc(c.snippet)}</p></div>`;
+    }).join("") + `</div>`;
+  }
+  const mode = r.mode === "claude" ? "Claude ile üretildi" : "Belgeden alıntı (çevrimdışı mod)";
+  html += `<div class="foot">${mode} · ${r.sources.length} kaynak tarandı</div>`;
+  return html;
+}
+
+async function ask(question) {
+  $("empty")?.remove();
+  const thread = $("thread");
+  thread.insertAdjacentHTML("beforeend", `<div class="q">${esc(question)}</div>`);
+  const id = `a${++counter}`;
+  thread.insertAdjacentHTML("beforeend", `<div class="a" id="${id}"><span class="typing">Belgeler taranıyor…</span></div>`);
+  thread.scrollTop = thread.scrollHeight;
+  $("send").disabled = true;
+  try {
+    const r = await api("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }) });
+    $(id).innerHTML = renderAnswer(r, id);
+  } catch (e) {
+    $(id).textContent = "Hata: " + e.message;
+  } finally {
+    $("send").disabled = false;
+    thread.scrollTop = thread.scrollHeight;
+  }
+}
+
+$("ask").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = $("question").value.trim();
+  if (q.length < 2) return;
+  $("question").value = "";
+  ask(q);
+});
+document.addEventListener("click", async (e) => {
+  const ex = e.target.closest(".ex button");
+  if (ex) return ask(ex.textContent);
+  const cite = e.target.closest("sup.cite");
+  if (cite) {
+    const el = document.getElementById(cite.dataset.target);
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+  const del = e.target.closest("[data-del]");
+  if (del && confirm("Belge silinsin mi?")) { await api(`/api/documents/${del.dataset.del}`, { method: "DELETE" }); loadDocs(); loadHealth(); }
+});
+$("file").addEventListener("change", (e) => { upload([...e.target.files]); e.target.value = ""; });
+const drop = $("drop");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => upload([...e.dataTransfer.files]));
+
+loadHealth(); loadDocs();
+</script>
+</body>
+</html>

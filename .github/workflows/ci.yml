@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run mypy src
+      - run: uv run pytest --cov=docqa --cov-report=term-missing
+      - name: Retrieval benchmark
+        env:
+          DOCQA_DATA_DIR: ${{ runner.temp }}/docqa
+        run: |
+          uv run docqa ingest samples
+          uv run docqa eval eval/questions.jsonl -k 1
+          uv run docqa eval eval/questions.jsonl -k 5

@@ -1,0 +1,25 @@
+{"question": "Haftada kaç gün evden çalışabilirim?", "document": "calisan-el-kitabi.md", "contains": "en fazla üç gün"}
+{"question": "Esnek mesaide işe en geç saat kaçta başlayabilirim?", "document": "calisan-el-kitabi.md", "contains": "08.00 ile 10.30"}
+{"question": "Çekirdek saatler hangileri?", "document": "calisan-el-kitabi.md", "contains": "Çekirdek saatler"}
+{"question": "7 yıllık çalışanın kaç gün izni var?", "document": "calisan-el-kitabi.md", "contains": "20 iş günü"}
+{"question": "Kullanmadığım izinler sonraki yıla aktarılır mı?", "document": "calisan-el-kitabi.md", "contains": "devredilebilir"}
+{"question": "izin talebini ne kadar once yapmam gerekiyor", "document": "calisan-el-kitabi.md", "contains": "on iş günü"}
+{"question": "Hasta olduğumda kime haber vermeliyim?", "document": "calisan-el-kitabi.md", "contains": "takım liderine"}
+{"question": "Rapor gerekiyor mu?", "document": "calisan-el-kitabi.md", "contains": "doktor raporu"}
+{"question": "Otelde gecelik en fazla ne kadar harcayabilirim?", "document": "calisan-el-kitabi.md", "contains": "3.500 TL"}
+{"question": "Masraf fişlerini kaç gün içinde girmeliyim?", "document": "calisan-el-kitabi.md", "contains": "30 gün"}
+{"question": "Eğitim bütçem ne kadar?", "document": "calisan-el-kitabi.md", "contains": "15.000 TL"}
+{"question": "Ev ofis desteği veriliyor mu?", "document": "calisan-el-kitabi.md", "contains": "4.000 TL"}
+{"question": "Parola en az kaç karakter olmalı?", "document": "bilgi-guvenligi-politikasi.pdf", "contains": "12 karakter"}
+{"question": "Şifremi tarayıcıda saklayabilir miyim?", "document": "bilgi-guvenligi-politikasi.pdf", "contains": "tarayıcıya"}
+{"question": "Laptopum çalınırsa ne yapmalıyım?", "document": "bilgi-guvenligi-politikasi.pdf", "contains": "bir saat içinde"}
+{"question": "USB bellek takabilir miyim?", "document": "bilgi-guvenligi-politikasi.pdf", "contains": "USB"}
+{"question": "Müşteri verileri hangi sınıfta?", "document": "bilgi-guvenligi-politikasi.pdf", "contains": "Gizli sınıfındadır"}
+{"question": "phishing e-postası gelirse ne yapmalıyım", "document": "bilgi-guvenligi-politikasi.pdf", "contains": "Şüpheli Bildir"}
+{"question": "Onaysız program kurabilir miyim?", "document": "bilgi-guvenligi-politikasi.pdf", "contains": "onaylı yazılım listesindeki"}
+{"question": "Lisansı kaç gün içinde iade edebilirim?", "document": "iade-ve-garanti.docx", "contains": "14 gün"}
+{"question": "Kutusu açılmış ürünü iade edebilir miyim?", "document": "iade-ve-garanti.docx", "contains": "Kutusu açılmış"}
+{"question": "Garanti süresi ne kadar?", "document": "iade-ve-garanti.docx", "contains": "iki yıl garantilidir"}
+{"question": "Ürüne su döküldü, garanti kapsamında mı?", "document": "iade-ve-garanti.docx", "contains": "sıvı teması"}
+{"question": "Iade kargo ucretini kim oder?", "document": "iade-ve-garanti.docx", "contains": "kargo ücreti"}
+{"question": "Garanti başvurusu için hangi bilgiler istenir?", "document": "iade-ve-garanti.docx", "contains": "seri numarası istenir"}
